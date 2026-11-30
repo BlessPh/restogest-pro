@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: restogest-backend-cloud-replica
+    runtime: docker
+    plan: free
+    region: frankfurt
+    autoDeployTrigger: commit
+    healthCheckPath: /actuator/health
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: cloud-replica
+      - key: RESTOGEST_DB_URL
+        sync: false
+      - key: RESTOGEST_DB_USERNAME
+        sync: false
+      - key: RESTOGEST_DB_PASSWORD
+        sync: false
+      - key: RESTOGEST_JWT_SECRET
+        generateValue: true
+      - key: RESTOGEST_SYNC_TOKEN
+        generateValue: true
+      - key: RESTOGEST_SYNC_SOURCE_ID
+        value: render-cloud-replica
+      - key: RESTOGEST_BOOTSTRAP_ENABLED
+        value: "false"
+      - key: RESTOGEST_SYNC_ENABLED
+        value: "false"
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=75.0 -XX:+UseSerialGC

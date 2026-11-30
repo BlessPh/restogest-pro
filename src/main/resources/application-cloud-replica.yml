@@ -1,0 +1,20 @@
+spring:
+  config:
+    activate:
+      on-profile: cloud-replica
+
+restogest:
+  bootstrap:
+    enabled: false
+  sync:
+    enabled: false
+
+springdoc:
+  api-docs:
+    enabled: false
+
+server:
+  request:
+    header:
+      forwarded:
+        strategy: framework

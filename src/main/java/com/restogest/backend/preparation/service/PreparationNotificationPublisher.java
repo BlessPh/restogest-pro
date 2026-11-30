@@ -1,0 +1,4 @@
+package com.restogest.backend.preparation.service;import java.util.Map;import org.springframework.messaging.simp.SimpMessagingTemplate;import org.springframework.stereotype.Component;import org.springframework.transaction.event.*;
+@Component public class PreparationNotificationPublisher{private final SimpMessagingTemplate messaging;public PreparationNotificationPublisher(SimpMessagingTemplate m){messaging=m;}
+ @TransactionalEventListener(phase=TransactionPhase.AFTER_COMMIT)public void publish(PreparationChangedEvent e){Map<String,Object>payload=Map.of("ticketId",Long.toString(e.ticketId()),"itemId",Long.toString(e.itemId()),"status",e.status());messaging.convertAndSend("/topic/preparation/"+e.salesPointId(),(Object)payload);messaging.convertAndSend("/topic/server/"+e.serverId(),(Object)payload);}
+}
