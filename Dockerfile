@@ -3,10 +3,10 @@ FROM eclipse-temurin:25-jdk AS build
 WORKDIR /workspace
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
-RUN chmod +x mvnw && ./mvnw -B -DskipTests dependency:go-offline
+RUN chmod +x mvnw && ./mvnw -B -Dmaven.repo.local=/root/.m2/repository -DskipTests dependency:go-offline
 
 COPY src src
-RUN ./mvnw -B -DskipTests clean package
+RUN ./mvnw -B -Dmaven.repo.local=/root/.m2/repository -DskipTests clean package
 
 FROM eclipse-temurin:25-jre
 
